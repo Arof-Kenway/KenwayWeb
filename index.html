@@ -25,7 +25,7 @@
         </div>
         <nav class="tabs" aria-label="Modul">
             <button class="tab is-active" data-target="mod-elev" type="button">Elevation Calculator</button>
-            <button class="tab" data-target="mod-next" type="button">To be continued</button>
+            <button class="tab" data-target="mod-sound" type="button">Soundboard</button>
         </nav>
     </div>
 </header>
@@ -164,11 +164,34 @@
         </div>
     </section>
 
-    <!-- MODUL 2 -->
-    <section id="mod-next" class="module">
-        <div class="plate plate--locked">
-            <h2 class="plate__title">To be continued</h2>
-            <p class="locked__text">Belum ada modul di slot ini. Ide berikutnya akan dipasang di sini, tab dan tata letaknya sudah siap.</p>
+    <!-- MODUL 2: SOUNDBOARD -->
+    <section id="mod-sound" class="module">
+        <div class="plate">
+            <h2 class="plate__title">Soundboard <span class="de">Klangtafel</span></h2>
+
+            <div class="panel sb">
+                <div class="sb__bar">
+                    <div class="sb__ctl sb__ctl--out">
+                        <label for="sb-out">Output suara <span class="de">Ausgabe</span></label>
+                        <div class="sb__row">
+                            <select id="sb-out"><option value="default">Bawaan sistem (speaker)</option></select>
+                            <button type="button" class="btn sb__btn" id="sb-scan">Cari perangkat</button>
+                        </div>
+                    </div>
+                    <div class="sb__ctl">
+                        <label for="sb-vol">Volume <span id="sb-vol-val" class="de">80%</span></label>
+                        <input id="sb-vol" type="range" min="0" max="100" value="80">
+                    </div>
+                    <label class="sb__check"><input id="sb-mon" type="checkbox" checked> Dengar juga di speaker</label>
+                    <button type="button" class="btn sb__btn" id="sb-stop">Stop semua</button>
+                </div>
+
+                <div class="sb__grid" id="sb-grid"></div>
+                <input type="file" id="sb-file" accept="audio/*" hidden>
+
+                <p class="hint">Untuk Discord: klik Cari perangkat, pilih CABLE Input sebagai output, lalu di Discord atur mikrofon ke CABLE Output. Tombol keyboard 1 sampai 0 dan Q W E R T memutar slot, Esc menghentikan semua. File tersimpan di browser ini saja.</p>
+                <p class="hint" id="sb-status" role="status" aria-live="polite"></p>
+            </div>
         </div>
     </section>
 </main>
@@ -267,5 +290,6 @@
 <script src="music/playlist.js"></script>
 <script src="script.js"></script>
 <script src="music.js"></script>
+<script src="soundboard.js"></script>
 </body>
 </html>
