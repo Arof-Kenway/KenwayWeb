@@ -26,6 +26,7 @@
         <nav class="tabs" aria-label="Modul">
             <button class="tab is-active" data-target="mod-elev" type="button">Elevation Calculator</button>
             <button class="tab" data-target="mod-sound" type="button">Soundboard</button>
+            <button class="tab" data-target="mod-conv" type="button">Konverter MP3</button>
         </nav>
     </div>
 </header>
@@ -33,9 +34,7 @@
 <main>
     <section class="hero">
         <svg class="hero__cross" viewBox="0 0 100 100" aria-hidden="true"><use href="#iron-cross"/></svg>
-        <h1 class="hero__title">Kenway<br>Fire Control</h1>
-        <p class="hero__de">Feuerleitstelle</p>
-        <p class="hero__text">Perangkat bantu lapangan untuk pasukan artileri. Masukkan jarak, muatan bubuk, arah menara, dan jenis peluru, tekan tombol hitung, lalu baca sudut elevasi yang siap dikirim ke regu.</p>
+        <h1 class="hero__title">Kenway Web</h1>
     </section>
 
     <div class="stripe" aria-hidden="true"></div>
@@ -194,11 +193,55 @@
             </div>
         </div>
     </section>
+
+    <!-- MODUL 3: KONVERTER MP4 KE MP3 -->
+    <section id="mod-conv" class="module">
+        <div class="plate">
+            <h2 class="plate__title">Konverter MP3 <span class="de">Tonwandler</span></h2>
+
+            <div class="panel cv">
+                <div class="cv__drop" id="cv-drop" role="button" tabindex="0" aria-label="Pilih atau seret file video">
+                    <strong>Pilih atau seret video ke sini</strong>
+                    <span>MP4 (juga WebM atau MOV)</span>
+                </div>
+                <input type="file" id="cv-file" accept="video/*,audio/*" hidden>
+                <p class="cv__info" id="cv-info">Belum ada file dipilih.</p>
+
+                <div class="cv__row">
+                    <label for="cv-kbps">Kualitas</label>
+                    <select id="cv-kbps">
+                        <option value="128">128 kbps (kecil)</option>
+                        <option value="192" selected>192 kbps (seimbang)</option>
+                        <option value="256">256 kbps</option>
+                        <option value="320">320 kbps (terbaik)</option>
+                    </select>
+                    <button type="button" class="btn sb__btn" id="cv-go" disabled>Konversi</button>
+                </div>
+
+                <div class="cv__barwrap" id="cv-barwrap" hidden>
+                    <div class="cv__track"><div class="cv__bar" id="cv-bar"></div></div>
+                    <span id="cv-pct">0%</span>
+                </div>
+
+                <div class="cv__result" id="cv-result" hidden>
+                    <p class="cv__out" id="cv-out"></p>
+                    <audio id="cv-player" controls></audio>
+                    <div class="cv__row">
+                        <a class="btn sb__btn" id="cv-dl" href="#">Unduh MP3</a>
+                        <button type="button" class="btn sb__btn" id="cv-send">Masukkan ke Soundboard</button>
+                    </div>
+                </div>
+
+                <p class="hint" id="cv-status" role="status" aria-live="polite"></p>
+                <p class="hint">Semua proses berjalan di laptopmu, file tidak diunggah ke server. Cocok untuk video sampai sekitar 45 menit.</p>
+            </div>
+        </div>
+    </section>
 </main>
 
 <footer class="foot">
     <svg class="foot__cross" viewBox="0 0 100 100" aria-hidden="true"><use href="#iron-cross"/></svg>
-    <p>Kenway Feuerleitstelle. Karya fiksi bergaya dieselpunk dengan nuansa Jerman era Perang Dunia II. Font tebal Evil Empire (SIL Open Font License, lisensi ada di folder font).</p>
+    <p>© 2026  Arof Kenway. All rights reserved.</p>
 </footer>
 
 <!-- PEMUTAR BGM: piringan hitam -->
@@ -291,5 +334,7 @@
 <script src="script.js"></script>
 <script src="music.js"></script>
 <script src="soundboard.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lamejs/1.2.1/lame.min.js"></script>
+<script src="converter.js"></script>
 </body>
 </html>

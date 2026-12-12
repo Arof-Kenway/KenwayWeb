@@ -230,6 +230,16 @@
         if (i >= 0 && slots[i].url) { e.preventDefault(); play(i); }
     });
 
+    /* ---------- dipakai halaman Konverter ---------- */
+    window.KenwaySoundboard = {
+        addToFirstEmpty: function (name, blob) {
+            for (var i = 0; i < N; i++) {
+                if (!slots[i].url) { setSound(i, name, blob, false); return i; }
+            }
+            return -1;
+        }
+    };
+
     /* ---------- mulai ---------- */
     if (!canSink()) { outSel.disabled = true; $("sb-scan").disabled = true; }
     buildSlots();
